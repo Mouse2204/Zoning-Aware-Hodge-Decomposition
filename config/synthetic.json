@@ -1,0 +1,29 @@
+{
+  "experiment_name": "synthetic_verification",
+  "seed": 20261009,
+  "grid": {
+    "L": 30,
+    "holes": [
+      [6, 9, 7, 12],
+      [18, 22, 5, 8],
+      [14, 17, 20, 25]
+    ]
+  },
+  "flows": {
+    "nflows": 3,
+    "noise": 0.05,
+    "harm_scale": 3.0,
+    "curl_scale": 1.0,
+    "nmodes": 4
+  },
+  "zonings": {
+    "num_zonings_per_setting": 40,
+    "voronoi_seeds": [4, 8, 16, 32, 64, 128, 256],
+    "tile_sides": [15, 10, 8, 6, 5, 4, 3, 2]
+  },
+  "output_paths": {
+    "results_dir": "results",
+    "main_csv": "results/main.csv",
+    "main_meta": "results/main_meta.json"
+  }
+}

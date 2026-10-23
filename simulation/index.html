@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Flow Hodge Decomposition & MAUP Real-World Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Bar with Navigation Tabs -->
+    <header class="header">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="logo-title">HODGE-MAUP URBAN EXPERIMENTAL PLATFORM</h1>
+          <p class="logo-subtitle">Hệ Thống Phân Tích Thực Nghiệm Dòng Chảy Đô Thị Đa Tỷ Lệ</p>
+        </div>
+      </div>
+
+      <!-- Tab Switcher -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="real-world">
+          <span class="tab-icon">🗺️</span>
+          <span>THỰC NGHIỆM DỮ LIỆU THẬT (PORTO OSM)</span>
+        </button>
+        <button class="nav-tab" data-tab="interactive-sandbox">
+          <span class="tab-icon">🎮</span>
+          <span>MÔ PHỎNG LÝ THUYẾT (INTERACTIVE SANDBOX)</span>
+        </button>
+      </nav>
+
+      <div class="header-badges">
+        <div class="badge badge-pulse">
+          <span class="badge-dot"></span>
+          <span>DỮ LIỆU: 20.000 TAXI TRIPS (PORTO)</span>
+        </div>
+        <div class="badge badge-mono">
+          <span>TOPOLOGY: |V|=2.738, |E|=3.827, β₁=79</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: REAL-WORLD PORTO LAB (DEFAULT) -->
+    <div class="tab-content active" id="tab-real-world">
+      <div class="real-world-dashboard">
+        <!-- Control Banner -->
+        <div class="real-control-banner">
+          <div class="real-banner-info">
+            <h2>🔬 PHÒNG THÍ NGHIỆM THỰC NGHIỆM THỰC TẾ: THÀNH PHỐ PORTO (BỒ ĐÀO NHA)</h2>
+            <p>
+              Quy trình thực thi hoàn chỉnh: Nạp mạng lưới đường OpenStreetMap trung tâm Porto (|V|=2.738, |E|=3.827, |F|=1.011), 
+              khớp 20.000 hành trình taxi GPS thực tế, giải hệ phân rã Hodge Laplacian và kiểm chứng các bất đẳng thức năng lượng trên 23 phân vùng (Voronoi & H3 Hexagons).
+            </p>
+          </div>
+          <div class="real-banner-actions">
+            <button class="btn btn-run-porto" id="btnRunPorto">
+              <span class="btn-spinner" id="runSpinner" style="display: none;"></span>
+              <span class="btn-icon-run" id="runIcon">▶</span>
+              <span id="runBtnText">CHẠY THUẬT TOÁN TRÊN DỮ LIỆU THẬT</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="real-kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Mạng Lưới Đường (OSM Complex)</span>
+            <span class="kpi-val">2.738 <small>đỉnh</small> / 3.827 <small>cạnh</small></span>
+            <span class="kpi-sub">1.011 mặt phẳng • β₁(K) = 79 chu trình topo</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Luồng Taxi Thực Tế (Empirical Flow)</span>
+            <span class="kpi-val">20.000 <small>chuyến GPS</small></span>
+            <span class="kpi-sub">3.380 cạnh hoạt động (88.3% mạng lưới)</span>
+          </div>
+
+          <div class="kpi-card highlight-cyan">
+            <span class="kpi-label">Bóc Tách Luồng Thế (Gradient J_grad)</span>
+            <span class="kpi-val text-cyan">35.74%</span>
+            <span class="kpi-sub">Nhu cầu đi làm - về nhà (Source-Sink)</span>
+          </div>
+
+          <div class="kpi-card highlight-amber">
+            <span class="kpi-label">Bóc Tách Luồng Xoáy (Curl J_curl)</span>
+            <span class="kpi-val text-amber">60.27%</span>
+            <span class="kpi-sub">Vòng lặp cục bộ quanh khối nhà, đỗ xe</span>
+          </div>
+
+          <div class="kpi-card highlight-fuchsia">
+            <span class="kpi-label">Bóc Tách Luồng Topo (Harmonic J_harm)</span>
+            <span class="kpi-val text-fuchsia">3.99%</span>
+            <span class="kpi-sub">Dòng xe tuần hoàn qua cầu & sông Douro</span>
+          </div>
+
+          <div class="kpi-card highlight-green">
+            <span class="kpi-label">Kiểm Định Định Lý Năng Lượng</span>
+            <span class="kpi-val text-green">23 / 23 ĐẠT <small>(100%)</small></span>
+            <span class="kpi-sub">E_Z ≤ E_× • ||ℓ||² ≤ Δ [Chặn chặt chẽ]</span>
+          </div>
+        </div>
+
+        <!-- Terminal Log Accordion -->
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <span>💻 NHẬT KÝ THỰC THI THUẬT TOÁN (REAL-TIME EXECUTION LOG)</span>
+            <span class="terminal-status" id="terminalStatus">ĐÃ HOÀN TẤT (EXIT CODE 0)</span>
+          </div>
+          <pre class="terminal-body" id="realLogOutput">
+Loading OSMnx graph from data/processed/porto_graph.graphml...
+Planar graph: |V|=2738, |E|=3827
+Polygonizing planar faces...
+Found 1011 planar faces in 0.02s
+Boundary operator check d1 @ d2: max err = 0.0 (CHÍNH XÁC TUYỆT ĐỐI)
+Loading cached empirical flow from data/processed/porto_flow.npy...
+Solving Discrete Hodge Laplacian L0 and L2 systems...
+Decomposition complete:
+  - Gradient Part (Nguồn-Đích):      35.74% (E_g = 51,412,955.2)
+  - Curl Part (Xoáy cục bộ):         60.27% (E_c = 86,697,372.3)
+  - Harmonic Part (Xoáy quanh sông): 3.99%  (E_h = 5,736,020.5)
+Verifying Energy Certificates across 23 Real-World Zonings (Voronoi & H3 Hexagons):
+  [✓] Định lý 2 (Cận trên E_Z <= E_cross):          23/23 (100% THỎA MÃN)
+  [✓] Định lý 2 (Cận dưới E_Z >= E_cross - Delta):  23/23 (100% THỎA MÃN)
+  [✓] Định lý 3 (Rò rỉ xoáy ||l||^2 <= Delta):      23/23 (100% THỎA MÃN)
+  [✓] Định lý 3 (Sai lệch Harmonic <= ||l||):       23/23 (100% THỎA MÃN)
+  [✓] Tỷ lệ rò rỉ xoáy ma trung vị (||l||^2 / Delta): 0.249
+Saved figs/fig_porto_hodge.png and figs/fig_porto_bounds.png
+          </pre>
+        </div>
+
+        <!-- 4-Way Direct Comparison Showcase -->
+        <div class="showcase-section">
+          <div class="showcase-title-row">
+            <h3>⚖️ ĐỐI CHIẾU TRỰC DIỆN: CÁC PHƯƠNG PHÁP KHÁC VS HỆ THỐNG CỦA CHÚNG TA (CÙNG TẬP DỮ LIỆU PORTO)</h3>
+            <span class="badge badge-pulse">SO SÁNH ĐỐI ĐẦU 4 PHƯƠNG PHÁP</span>
+          </div>
+          <div class="image-showcase-card">
+            <img src="/figs/fig_porto_comparison.png" alt="So sánh đối chiếu trực diện trên dữ liệu Porto" id="imgPortoComparison" class="real-map-img">
+            <div class="map-legend-bar">
+              <div class="legend-panel-desc">
+                <strong>(1) Ma trận OD Cổ Điển:</strong> Mũi tên thẳng nối tâm quận Z1-Z12. Bay xuyên qua sông, vứt bỏ 60.3% luồng xoáy nội quận, xóa sạch hình học cầu.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(2) Ô Lục Giác Uber H3:</strong> Lưới lục giác phủ kín, các ô đỏ cắt đè lên sông Douro, gộp 2 bờ sông vào một ô khiến xe bị coi như bay qua mặt nước.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(3) Hodge Cũ (Đơn tỷ lệ):</strong> Bị bẫy bởi các đường ranh giới cắt ngang phố, sinh ra các vòng xoáy ma giả (đỏ) mà không có chứng chỉ ngăn chặn.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(4) Hệ Thống Của Chúng Ta:</strong> Bóc tách chuẩn 3 luồng L², bảo toàn 2 cây cầu vượt sông, 23/23 cấu hình đạt chứng chỉ bảo toàn năng lượng.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quantitative Benchmark Showcase -->
+        <div class="showcase-section">
+          <div class="showcase-title-row">
+            <h3>📊 ĐÁNH GIÁ ĐỊNH LƯỢNG ĐỐI ĐẦU: CÁC PHƯƠNG PHÁP TIỀN NHIỆM VS HỆ THỐNG ĐỀ XUẤT</h3>
+            <span class="badge badge-mono">BENCHMARK MATRIX (PORTO DATASET)</span>
+          </div>
+          <div class="image-showcase-card">
+            <img src="/figs/fig_baselines_benchmark.png" alt="Biểu đồ đánh giá định lượng đối đầu" id="imgBaselinesBenchmark" class="real-map-img">
+            <div class="map-legend-bar">
+              <div class="legend-panel-desc">
+                <strong>(a) Khả năng Bóc tách:</strong> Ma trận OD & H3 vứt bỏ hơn 60% dữ liệu vi mô. Aoki (2022) không tách được Harmonic. Chúng ta bóc tách chuẩn cả 3 thành phần.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(b) Bảo toàn Topo (β₁):</strong> Đồ thị gốc có 79 chu trình. OD rơi về 0, H3 rách nát còn 16-30. Chúng ta bảo toàn cao nhất từ 20-62 chu trình.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(c) Safety Matrix (Chứng chỉ):</strong> Cả 3 phương pháp tiền nhiệm hoàn toàn không có chứng chỉ năng lượng, không có chặn rò rỉ xoáy ma.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(d) Kiểm chứng Nghiệm thu:</strong> 23/23 cấu hình phân vùng thực tế của chúng ta đều đạt chuẩn Dirichlet-Thomson và chặn phổ Rayleigh 100%.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map & Visualization Showcase -->
+        <div class="showcase-section">
+          <div class="showcase-title-row">
+            <h3>🗺️ BẢN ĐỒ THỰC TẾ: BÓC TÁCH PHÂN RÃ HODGE TRÊN MẠNG ĐƯỜNG PORTO</h3>
+            <span class="badge badge-mono">OSMNX CENTRAL PORTO [41.13° - 41.17°N, -8.65° - -8.58°W]</span>
+          </div>
+          <div class="image-showcase-card">
+            <img src="/figs/fig_porto_hodge.png" alt="Bản đồ Phân rã Hodge Porto" id="imgPortoHodge" class="real-map-img">
+            <div class="map-legend-bar">
+              <div class="legend-panel-desc">
+                <strong>(1) Dòng Taxi Thực Tế (f):</strong> 100% luồng xe thu thập từ 20.000 chuyến GPS, phân bố dày đặc ở trung tâm phố cổ và các trục đại lộ.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(2) Luồng Thế Gradient (g):</strong> Dòng xe đi thẳng từ vùng ven vào trung tâm (Nguồn $\to$ Đích), giải phóng thế năng giao thông.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(3) Luồng Xoáy Curl (c):</strong> Dòng xe tuần hoàn cục bộ trong các khối phố chật hẹp, quay đầu xe và tìm chỗ đỗ.
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(4) Luồng Topo Harmonic (h):</strong> Dòng xe bị ép đi vòng quanh sông Douro, băng qua cầu Dom Luís I và cầu Freixo.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empirical Validation Charts Showcase -->
+        <div class="showcase-section">
+          <div class="showcase-title-row">
+            <h3>📈 ĐỒ THỊ KIỂM CHỨNG LÝ THUYẾT TRÊN 23 PHÂN VÙNG THỰC TẾ (MAUP VERIFICATION)</h3>
+            <span class="badge badge-pulse">CHỨNG CHỈ BẢO TOÀN ĐÃ ĐƯỢC NGHIỆM THU</span>
+          </div>
+          <div class="image-showcase-card">
+            <img src="/figs/fig_porto_bounds.png" alt="Đồ thị Kiểm chứng MAUP Porto" id="imgPortoBounds" class="real-map-img">
+            <div class="map-legend-bar">
+              <div class="legend-panel-desc">
+                <strong>(a) Hao hụt Năng lượng theo Thang đo (E_Z / E_×):</strong> Khi gom từ 10 cụm đến 100 cụm, năng lượng giữ lại tăng từ 4% lên 28%. Tất cả đều nằm nghiêm ngặt dưới đường chặn lý thuyết 1.0 ($E_Z \le E_\times$).
+              </div>
+              <div class="legend-panel-desc">
+                <strong>(b) Kiểm chứng Cận trên Vòng xoáy ma (||ℓ||² ≤ Δ):</strong> 23 cấu hình phân vùng thực tế (chấm đỏ) đều nằm hoàn toàn dưới đường chéo $\Delta$. Không có bất kỳ trường hợp nào vi phạm Định lý 3!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE SANDBOX (SYNTHETIC PLAYGROUND) -->
+    <div class="tab-content" id="tab-interactive-sandbox">
+      <div class="workspace">
+        <!-- Left Sidebar: Controls -->
+        <aside class="sidebar left-panel">
+          <div class="panel-card">
+            <div class="card-header">
+              <h3>🎮 KỊCH BẢN THỰC CHIẾN</h3>
+            </div>
+            <div class="scenario-buttons">
+              <button class="btn btn-scenario active" data-scenario="commute">
+                <span class="btn-icon">🚗</span>
+                <div class="btn-text">
+                  <strong>1. Giờ cao điểm (Commute)</strong>
+                  <small>Luồng Gradient áp đảo (Nhà → Công sở)</small>
+                </div>
+              </button>
+              <button class="btn btn-scenario" data-scenario="delivery">
+                <span class="btn-icon">🔄</span>
+                <div class="btn-text">
+                  <strong>2. Shipper & Đỗ xe (Curl)</strong>
+                  <small>Luồng Xoáy cục bộ quanh khối nhà</small>
+                </div>
+              </button>
+              <button class="btn btn-scenario" data-scenario="porto">
+                <span class="btn-icon">🌉</span>
+                <div class="btn-text">
+                  <strong>3. Vượt sông Douro (Harmonic)</strong>
+                  <small>Nút thắt Topo qua 2 cây cầu</small>
+                </div>
+              </button>
+              <button class="btn btn-scenario" data-scenario="bad_zoning">
+                <span class="btn-icon">⚠️</span>
+                <div class="btn-text">
+                  <strong>4. Bẫy Vòng xoáy ma (Spurious)</strong>
+                  <small>Ranh giới cắt sai tạo dòng xoáy giả</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-header">
+              <h3>🔬 LỚP BÓC TÁCH HODGE</h3>
+            </div>
+            <div class="control-group">
+              <div class="toggle-item">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-total" checked>
+                  <span class="slider"></span>
+                </label>
+                <div class="toggle-label">
+                  <span class="color-pill pill-total"></span>
+                  <span>Luồng tổng hợp (Total Flow <strong>J</strong>)</span>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-grad" checked>
+                  <span class="slider"></span>
+                </label>
+                <div class="toggle-label">
+                  <span class="color-pill pill-grad"></span>
+                  <span>Luồng Thế (Gradient <strong>J_grad</strong>)</span>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-harm" checked>
+                  <span class="slider"></span>
+                </label>
+                <div class="toggle-label">
+                  <span class="color-pill pill-harm"></span>
+                  <span>Luồng Topo (Harmonic <strong>J_harm</strong>)</span>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-curl" checked>
+                  <span class="slider"></span>
+                </label>
+                <div class="toggle-label">
+                  <span class="color-pill pill-curl"></span>
+                  <span>Luồng Xoáy (Curl <strong>J_curl</strong>)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-controls">
+              <label class="checkbox-label">
+                <input type="checkbox" id="toggle-potential" checked>
+                <span>Hiện Trường thế vô hướng (Potential Heatmap φ)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="toggle-particles" checked>
+                <span>Hạt phương tiện chuyển động (Dynamic Particles)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-header">
+              <h3>🗺️ PHÂN VÙNG QUY HOẠCH (MAUP)</h3>
+            </div>
+
+            <div class="control-row">
+              <label>Quy mô phân vùng (Số zone m): <strong id="lbl-zone-count">4</strong></label>
+              <input type="range" id="slider-zone-count" min="2" max="8" value="4" step="1">
+              <div class="range-marks">
+                <span>Vĩ mô (2)</span>
+                <span>Trung bình (4)</span>
+                <span>Vi mô (8)</span>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <label>Kiểu phân vùng:</label>
+              <div class="radio-group">
+                <label class="radio-card">
+                  <input type="radio" name="zoning-type" value="contractible" checked>
+                  <span>Hợp lệ (Đơn liên)</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="zoning-type" value="pathological">
+                  <span>Ranh giới cắt sai (Tạo xoáy ma)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center: Canvas Viewport -->
+        <main class="canvas-viewport">
+          <div class="canvas-wrapper">
+            <canvas id="simCanvas"></canvas>
+
+            <div class="canvas-overlay-top">
+              <div class="indicator-tag" id="tag-active-mode">KỊCH BẢN: GIỜ CAO ĐIỂM</div>
+              <div class="view-legend">
+                <span class="legend-item"><i class="dot dot-source"></i> Khu dân cư (Nguồn +)</span>
+                <span class="legend-item"><i class="dot dot-sink"></i> Trung tâm việc làm (Đích -)</span>
+                <span class="legend-item"><i class="dot dot-river"></i> Sông Douro (Vật cản Topo)</span>
+                <span class="legend-item"><i class="dot dot-bridge"></i> Cầu vượt sông</span>
+              </div>
+            </div>
+
+            <div id="simTooltip" class="sim-tooltip"></div>
+          </div>
+        </main>
+
+        <!-- Right Sidebar: Live Certificates & HUD -->
+        <aside class="sidebar right-panel">
+          <div class="panel-card hud-card">
+            <div class="card-header">
+              <h3>⚡ CHỨNG CHỈ NĂNG LƯỢNG (DIRICHLET-THOMSON)</h3>
+            </div>
+            <div class="cert-status pass" id="cert-energy-status">
+              <span class="cert-icon">✓</span>
+              <div>
+                <strong>ĐẠT CHỨNG CHỈ BẢO TOÀN</strong>
+                <small>E_Z ≤ E_× (Không bao giờ bùng nổ năng lượng)</small>
+              </div>
+            </div>
+
+            <div class="meter-group">
+              <div class="meter-info">
+                <span>Tỷ số Năng lượng tiêu tán (E_Z / E_×):</span>
+                <strong id="val-energy-ratio" class="text-mono">0.18</strong>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="bar-energy" style="width: 18%;"></div>
+                <div class="progress-limit-mark" style="left: 100%;" title="Cận trên tuyệt đối E_×"></div>
+              </div>
+              <div class="meter-sub">
+                <span>E_Z: <span id="val-ez">12.4</span> J</span>
+                <span>Cận trên E_×: <span id="val-ex">68.9</span> J</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card hud-card">
+            <div class="card-header">
+              <h3>🌀 BẪY VÒNG XOÁY MA (SPURIOUS CYCLES)</h3>
+            </div>
+            <div class="cert-status" id="cert-spurious-status">
+              <span class="cert-icon" id="spurious-icon">✓</span>
+              <div>
+                <strong id="spurious-title">RÒ RỈ RANH GIỚI THẤP</strong>
+                <small id="spurious-desc">||ℓ||² ≤ (1/λ₂) Δ [Định lý 4]</small>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-label">Năng lượng xoáy ma ||ℓ||²</span>
+                <span class="stat-val text-mono" id="val-leakage">0.02</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Tỷ lệ rò rỉ ranh giới</span>
+                <span class="stat-val text-mono" id="val-leak-ratio">4.2%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card hud-card">
+            <div class="card-header">
+              <h3>📐 TÔ-PÔ & CHỈ SỐ NHẤT QUÁN ĐA TỶ LỆ</h3>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box highlight">
+                <span class="stat-label">Chỉ số Nhất quán Ξ</span>
+                <span class="stat-val text-mono text-cyan" id="val-xi">0.824</span>
+                <small class="stat-note">Chất lượng phân vùng: Tốt</small>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Số chu trình Betti β₁</span>
+                <span class="stat-val text-mono" id="val-betti">2 / 2</span>
+                <small class="stat-note" id="lbl-betti-note">Bảo toàn 100% Topo</small>
+              </div>
+            </div>
+
+            <div class="orthogonality-check">
+              <div class="check-title">Độ trực giao Hodge (Kiểm thử bit L²):</div>
+              <div class="ortho-row">
+                <span>⟨J_grad, J_harm⟩:</span>
+                <strong class="text-mono text-green">&lt; 10⁻¹⁴</strong>
+              </div>
+              <div class="ortho-row">
+                <span>⟨J_harm, J_curl⟩:</span>
+                <strong class="text-mono text-green">&lt; 10⁻¹⁴</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card insight-card">
+            <div class="card-header">
+              <h3>💡 KẾT LUẬN PHÂN TÍCH HIỆN TẠI</h3>
+            </div>
+            <p id="hud-insight-text">
+              Ở kịch bản này, luồng đi làm <strong>J_grad</strong> chiếm 75% lưu lượng. Ranh giới phân vùng hiện tại là hợp lệ, giữ nguyên được hai lối đi qua cầu trên sông Douro mà không làm phát sinh vòng xoáy ma giả tạo.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="simulation.js"></script>
+</body>
+</html>

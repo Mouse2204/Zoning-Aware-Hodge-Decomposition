@@ -1,0 +1,25 @@
+{
+  "experiment_name": "porto_real_world",
+  "dataset": {
+    "name": "Porto Taxi ECML/PKDD 2015",
+    "raw_csv": "data/raw/train.csv",
+    "sampled_records": 50000,
+    "matched_trajectories": 20000,
+    "seed": 42
+  },
+  "road_network": {
+    "place_name": "Porto, Portugal",
+    "network_type": "drive",
+    "bbox": [-8.65, 41.13, -8.58, 41.17],
+    "simplify": true,
+    "cache_path": "data/processed/porto_graph.graphml"
+  },
+  "zonings": {
+    "h3_resolutions": [7, 8, 9],
+    "voronoi_seeds": [10, 25, 50, 100]
+  },
+  "output_paths": {
+    "results_dir": "results",
+    "porto_results_csv": "results/porto_real_results.csv"
+  }
+}

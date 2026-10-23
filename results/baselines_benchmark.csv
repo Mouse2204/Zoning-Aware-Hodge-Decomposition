@@ -1,0 +1,5 @@
+﻿Phương pháp,Luồng Thế (Grad),Luồng Xoáy (Curl),Luồng Topo (Harmonic),Bảo toàn Cầu,Bảo toàn Topo β1,Chứng chỉ E_Z ≤ E_×,Chặn Vòng xoáy ma
+Ma trận OD Cổ Điển (Openshaw 1984),39.7%,0.0% (Bị vứt bỏ),0.0%,KHÔNG,0 / 79,KHÔNG,KHÔNG
+Uber H3 Hexagon Grid (Brodsky 2018),35.7%,Bị méo mó,0.0%,KHÔNG,16-30 / 79,KHÔNG,KHÔNG
+Aoki et al. (Sci. Rep. 2022),35.7%,64.3%,0.0% (Bị gộp),KHÔNG,Không có Zoning,KHÔNG,KHÔNG
+Hệ Thống Đề Xuất (Bài Báo Này),35.7%,60.3%,3.99%,CÓ (Dom Luís I & Freixo),20-62 / 79 (Cao nhất),23/23 ĐẠT (100%),23/23 ĐẠT (100%)
