@@ -4,7 +4,7 @@ src/quotient.py - Cellular Quotient Complex, Chain Maps, and Topology Gate
 import numpy as np
 import scipy.sparse as sp
 from collections import deque
-from src.complex import adjacency, components
+from src.complex import adjacency, betti1, components
 
 
 class Quotient:
@@ -144,3 +144,123 @@ def zones_contractible(K, lab):
     connected = ncomp == m
     
     return bool(connected and np.all(chi == 1)), int((chi != 1).sum())
+
+
+def quotient_b1_split(K, Q):
+    """
+    Computes exact total 1-homology dimension beta_1(K_Z) together with the
+    canonical decomposition into ground-level barrier classes beta_1^bar(K_Z)
+    and grade-separated bridge/tunnel crossing classes beta_1^grade(K_Z).
+    """
+    b1_tot = int(betti1(Q.d1, Q.d2))
+    if not hasattr(K, "is_grade") or K.is_grade is None:
+        return {"beta1": b1_tot, "beta1_bar": b1_tot, "beta1_grade": 0}
+
+    ce_ground_mask = ~K.is_grade[Q.ce]
+    d1_ground = Q.d1[:, ce_ground_mask]
+    d2_ground = Q.d2[ce_ground_mask, :]
+    b1_bar = int(betti1(d1_ground, d2_ground))
+    b1_grade = int(b1_tot - b1_bar)
+    return {"beta1": b1_tot, "beta1_bar": b1_bar, "beta1_grade": b1_grade}
+
+
+def verify_zones_homology(K, lab):
+    """
+    Direct per-zone algebraic homology verification for every zone subcomplex A_i:
+      - Connectedness beta_0(A_i) == 1
+      - Exact rank of internal 2-cell boundary operator d2|_{A_i}
+      - Exact beta_2(A_i) = |F_i| - rank(d2|_{A_i})
+      - Exact beta_1(A_i) = |E_i| - (|V_i| - beta_0(A_i)) - rank(d2|_{A_i})
+    Compares Euler-admissible rate (beta_0 == 1 & chi == 1) directly against
+    homological acyclicity/contractibility rate (beta_0 == 1 & beta_1 == 0 & beta_2 == 0).
+    """
+    lab = relabel(lab)
+    m = int(lab.max()) + 1
+    u, v = K.edges[:, 0], K.edges[:, 1]
+    internal = lab[u] == lab[v]
+    int_edges = np.where(internal)[0]
+
+    # Pre-index internal faces per zone
+    if hasattr(K, "faces") and K.faces is not None and len(K.faces) > 0:
+        inner = np.array([lab[a] == lab[b] == lab[d] == lab[e2] for (a, b, d, e2) in K.faces], bool)
+        inner_idx = np.where(inner)[0]
+        face_zone = lab[K.faces[inner_idx, 0]]
+    else:
+        cross = ~internal
+        ce = np.where(cross)[0]
+        P1 = sp.coo_matrix((np.ones(len(ce)), (np.arange(len(ce)), ce)), shape=(len(ce), K.E)).tocsr()
+        inner = np.asarray(abs(P1 @ K.d2).sum(axis=0) == 0).ravel()
+        inner_idx = np.where(inner)[0]
+        d2_csc = K.d2.tocsc()
+        face_zone = np.empty(len(inner_idx), dtype=int)
+        for idx_pos, fi in enumerate(inner_idx):
+            e_idx = d2_csc.indices[d2_csc.indptr[fi]]
+            face_zone[idx_pos] = lab[u[e_idx]]
+
+    zone_nodes = [np.where(lab == i)[0] for i in range(m)]
+    zone_edges = [[] for _ in range(m)]
+    for eid in int_edges:
+        zone_edges[int(lab[u[eid]])].append(int(eid))
+    zone_faces = [[] for _ in range(m)]
+    for fi, zi in zip(inner_idx, face_zone):
+        zone_faces[int(zi)].append(int(fi))
+
+    has_grade = hasattr(K, "is_grade") and K.is_grade is not None
+    euler_ok = 0
+    acyclic_ok = 0
+    nonplanar_zones = 0
+    mismatches = 0
+    max_b2 = 0
+
+    for zi in range(m):
+        v_ids = zone_nodes[zi]
+        e_ids = zone_edges[zi]
+        f_ids = zone_faces[zi]
+        vi_cnt = len(v_ids)
+        ei_cnt = len(e_ids)
+        fi_cnt = len(f_ids)
+
+        if has_grade and ei_cnt > 0 and bool(np.any(K.is_grade[e_ids])):
+            nonplanar_zones += 1
+
+        # Exact beta_0(A_i) via internal edges restricted to local vertex indexing
+        local_idx = {int(gnode): idx for idx, gnode in enumerate(v_ids)}
+        if ei_cnt > 0:
+            rows = [local_idx[int(u[eid])] for eid in e_ids]
+            cols = [local_idx[int(v[eid])] for eid in e_ids]
+            adj = sp.coo_matrix((np.ones(ei_cnt), (rows, cols)), shape=(vi_cnt, vi_cnt))
+            b0 = int(sp.csgraph.connected_components(adj, directed=False)[0])
+        else:
+            b0 = vi_cnt
+
+        # Exact rank(d2|_{A_i})
+        if fi_cnt > 0 and ei_cnt > 0:
+            sub_d2 = K.d2[e_ids][:, f_ids].toarray()
+            r2 = int(np.linalg.matrix_rank(sub_d2))
+        else:
+            r2 = 0
+
+        b2 = int(fi_cnt - r2)
+        b1 = int(ei_cnt - (vi_cnt - b0) - r2)
+        chi = int(vi_cnt - ei_cnt + fi_cnt)
+        max_b2 = max(max_b2, b2)
+
+        is_eu = (b0 == 1) and (chi == 1)
+        is_ac = (b0 == 1) and (b1 == 0) and (b2 == 0)
+        if is_eu:
+            euler_ok += 1
+        if is_ac:
+            acyclic_ok += 1
+        if is_eu != is_ac:
+            mismatches += 1
+
+    return {
+        "m": int(m),
+        "euler_admissible_zones": int(euler_ok),
+        "acyclic_contractible_zones": int(acyclic_ok),
+        "euler_admissible_rate": float(euler_ok / m * 100.0),
+        "acyclic_contractible_rate": float(acyclic_ok / m * 100.0),
+        "nonplanar_zones": int(nonplanar_zones),
+        "max_zone_beta2": int(max_b2),
+        "euler_homology_mismatch": int(mismatches),
+    }

@@ -1,16 +1,20 @@
 {
   "city": "Melbourne (Expanded Core: CBD, UniMelb, Southbank, Botanic Gardens)",
   "V": 5444,
-  "E": 8492,
-  "F": 2993,
-  "beta_1": 56,
+  "E": 8539,
+  "E_ground": 8385,
+  "E_grade": 154,
+  "F": 2964,
+  "beta_1": 132,
+  "beta1_bar": 44,
+  "beta1_grade": 88,
   "trips": 20000,
-  "coverage_pct": 96.46,
+  "coverage_pct": 95.92,
   "active_edges": 8191,
   "total_energy": 372993576.0,
   "gradient_share_pct": 6.14,
-  "curl_share_pct": 89.54,
-  "harmonic_share_pct": 4.32,
-  "orthogonality_max": 5.608184779299239e-15,
-  "reconstruction_rel_err": 3.470028210274657e-17
+  "curl_share_pct": 81.23,
+  "harmonic_share_pct": 12.64,
+  "orthogonality_max": 1.0423557998419706e-14,
+  "reconstruction_rel_err": 3.550644711683763e-17
 }

@@ -1,0 +1,303 @@
+{
+  "polygonization_and_selfloop_audits": {
+    "porto": {
+      "candidate_polygons_raw": 1042,
+      "candidate_polygons_unary_union": 1042,
+      "exact_normalized_wkb_match": true,
+      "symmetric_difference_area_deg2": 0.0,
+      "duplicate_ground_subsegments": 0,
+      "unmapped_face_segments": 0,
+      "partial_edge_traversals": 0,
+      "d2_full_geometry_verified": true,
+      "selfloop_audit": {
+        "directed_records": 10,
+        "undirected_ways": 8,
+        "reverse_duplicates_merged": 2,
+        "independent_cycles": 0,
+        "bounded_turnaround_disks": 8,
+        "all_ground_deg1_subthreshold": true,
+        "min_enclosed_area_m2": 162.63,
+        "max_enclosed_area_m2": 959.14,
+        "ways": [
+          {
+            "node": 475338021,
+            "osmid": "39651761",
+            "name": "Rua do Escritor Nuno de Bragan\u00e7a",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 413.91,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 1146570088,
+            "osmid": "99116300",
+            "name": "Alameda dos Jardins da Arr\u00e1bida",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 307.89,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 1541417332,
+            "osmid": "140758918",
+            "name": "Rua de Raul Caldevilla",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 523.27,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 1664454460,
+            "osmid": "[153804356, 1370693151]",
+            "name": "Rua Orfe\u00e3o do Porto",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 719.69,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 2303963043,
+            "osmid": "891526010",
+            "name": "Rua das Estrelas",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 678.9,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 6340099258,
+            "osmid": "351255911",
+            "name": "Rua Nascente da Quinta do Almor",
+            "highway": "living_street",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 959.14,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 9038733744,
+            "osmid": "41598352",
+            "name": "Largo do Engenheiro Ant\u00f3nio de Almeida",
+            "highway": "living_street",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 162.63,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 12334299273,
+            "osmid": "[1338976281, 452158602, 1338976282]",
+            "name": "Rua de Fernando Pessoa / Rua de Eug\u00e9nio de Castro",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 721.93,
+            "category": "bounded_turnaround_disk"
+          }
+        ]
+      }
+    },
+    "melbourne": {
+      "candidate_polygons_raw": 3008,
+      "candidate_polygons_unary_union": 3008,
+      "exact_normalized_wkb_match": true,
+      "symmetric_difference_area_deg2": 0.0,
+      "duplicate_ground_subsegments": 0,
+      "unmapped_face_segments": 0,
+      "partial_edge_traversals": 0,
+      "d2_full_geometry_verified": true,
+      "selfloop_audit": {
+        "directed_records": 7,
+        "undirected_ways": 6,
+        "reverse_duplicates_merged": 1,
+        "independent_cycles": 0,
+        "bounded_turnaround_disks": 6,
+        "all_ground_deg1_subthreshold": true,
+        "min_enclosed_area_m2": 95.94,
+        "max_enclosed_area_m2": 5953.25,
+        "ways": [
+          {
+            "node": 159463491,
+            "osmid": "[1484226777, 15869335]",
+            "name": "Aquatic Drive",
+            "highway": "unclassified",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 5953.25,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 247417082,
+            "osmid": "[1012622857, 22977507, 654245207]",
+            "name": "Russell Street",
+            "highway": "unclassified",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 542.86,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 303200465,
+            "osmid": "27612347",
+            "name": "Beacon Vista",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 95.94,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 452381000,
+            "osmid": "[653905909, 38315430]",
+            "name": "Convention Centre Place",
+            "highway": "unclassified",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 981.59,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 2102341892,
+            "osmid": "[27786260, 1484226807]",
+            "name": "Tom Hills Court",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 218.23,
+            "category": "bounded_turnaround_disk"
+          },
+          {
+            "node": 9372886885,
+            "osmid": "[27165240, 769619759]",
+            "name": "Balston Street / Bale Circuit",
+            "highway": "residential",
+            "grade_separated": false,
+            "nonloop_degree": 1,
+            "enclosed_area_m2": 2591.11,
+            "category": "bounded_turnaround_disk"
+          }
+        ]
+      }
+    }
+  },
+  "porto_k_loop": {
+    "V": 2738,
+    "E": 3866,
+    "F": 1025,
+    "beta1": 104,
+    "beta1_bar": 25,
+    "beta1_grade": 79,
+    "flow_source": "recomputed_from_raw_csv",
+    "snapped_fixes_on_selfloops": 231,
+    "total_energy": 147963993.0,
+    "gradient_share_pct": 33.47,
+    "curl_share_pct": 55.49,
+    "harmonic_share_pct": 11.05,
+    "selfloop_harmonic_energy": 3.0730074846843833e-18,
+    "zoning_and_corridor_sensitivity": {
+      "Graph-Voronoi__m=50": {
+        "beta1_KZ_mean": 57.2,
+        "admissible_pct_mean": 58.4,
+        "uncollapsed_features_mean": 16.6,
+        "uncollapsed_features_pct_mean": 66.4,
+        "uncollapsed_osm21_pct_mean": 61.90476190476191,
+        "grade_cordon_pct_mean": 14.62962962962963,
+        "spurious_harm_energy_mean": 1042898.2234080391,
+        "cordon_harm_cosine_mean": 0.6207385379130006,
+        "grade_cordon_harm_cosine_mean": 0.8693193302844389
+      },
+      "Classical AZP__m=50": {
+        "beta1_KZ_mean": 77.2,
+        "admissible_pct_mean": 67.2,
+        "uncollapsed_features_mean": 19.8,
+        "uncollapsed_features_pct_mean": 79.2,
+        "uncollapsed_osm21_pct_mean": 75.23809523809524,
+        "grade_cordon_pct_mean": 16.666666666666664,
+        "spurious_harm_energy_mean": 1775316.3109812078,
+        "cordon_harm_cosine_mean": 0.46744230826559796,
+        "grade_cordon_harm_cosine_mean": 0.7326861748904646
+      },
+      "TopAZP (Ours)__m=50": {
+        "beta1_KZ_mean": 86.6,
+        "admissible_pct_mean": 80.8,
+        "uncollapsed_features_mean": 22.6,
+        "uncollapsed_features_pct_mean": 90.4,
+        "uncollapsed_osm21_pct_mean": 88.57142857142858,
+        "grade_cordon_pct_mean": 25.925925925925924,
+        "spurious_harm_energy_mean": 734901.0699684911,
+        "cordon_harm_cosine_mean": 0.6593490683223079,
+        "grade_cordon_harm_cosine_mean": 0.8597782933637891
+      },
+      "Graph-Voronoi__m=100": {
+        "beta1_KZ_mean": 67.2,
+        "admissible_pct_mean": 77.2,
+        "uncollapsed_features_mean": 20.0,
+        "uncollapsed_features_pct_mean": 80.0,
+        "uncollapsed_osm21_pct_mean": 76.19047619047619,
+        "grade_cordon_pct_mean": 15.555555555555557,
+        "spurious_harm_energy_mean": 1408795.158631986,
+        "cordon_harm_cosine_mean": 0.6956052266942676,
+        "grade_cordon_harm_cosine_mean": 0.7413232521906805
+      },
+      "Classical AZP__m=100": {
+        "beta1_KZ_mean": 82.2,
+        "admissible_pct_mean": 83.2,
+        "uncollapsed_features_mean": 22.0,
+        "uncollapsed_features_pct_mean": 88.0,
+        "uncollapsed_osm21_pct_mean": 85.71428571428571,
+        "grade_cordon_pct_mean": 24.62962962962963,
+        "spurious_harm_energy_mean": 1520853.1003135187,
+        "cordon_harm_cosine_mean": 0.6222994145468207,
+        "grade_cordon_harm_cosine_mean": 0.789980636831833
+      },
+      "TopAZP (Ours)__m=100": {
+        "beta1_KZ_mean": 94.8,
+        "admissible_pct_mean": 92.8,
+        "uncollapsed_features_mean": 23.0,
+        "uncollapsed_features_pct_mean": 92.0,
+        "uncollapsed_osm21_pct_mean": 90.47619047619048,
+        "grade_cordon_pct_mean": 32.03703703703703,
+        "spurious_harm_energy_mean": 646160.5778963126,
+        "cordon_harm_cosine_mean": 0.7260657120007098,
+        "grade_cordon_harm_cosine_mean": 0.8599267266564791
+      },
+      "Uber-H3 (res 7)__m=33": {
+        "beta1_KZ_mean": 32.0,
+        "admissible_pct_mean": 78.78787878787878,
+        "uncollapsed_features_mean": 6.0,
+        "uncollapsed_features_pct_mean": 24.0,
+        "uncollapsed_osm21_pct_mean": 14.285714285714286,
+        "grade_cordon_pct_mean": 17.59259259259259,
+        "spurious_harm_energy_mean": 221292.7746304446,
+        "cordon_harm_cosine_mean": 0.5100070343353713,
+        "grade_cordon_harm_cosine_mean": 0.13745349228663614
+      },
+      "Uber-H3 (res 8)__m=93": {
+        "beta1_KZ_mean": 54.0,
+        "admissible_pct_mean": 80.64516129032258,
+        "uncollapsed_features_mean": 15.0,
+        "uncollapsed_features_pct_mean": 60.0,
+        "uncollapsed_osm21_pct_mean": 52.38095238095238,
+        "grade_cordon_pct_mean": 25.0,
+        "spurious_harm_energy_mean": 697513.2661771401,
+        "cordon_harm_cosine_mean": 0.7361845821060927,
+        "grade_cordon_harm_cosine_mean": 0.9018072608195274
+      }
+    }
+  },
+  "melbourne_k_loop": {
+    "V": 5444,
+    "E": 8545,
+    "F": 2970,
+    "beta1": 132,
+    "beta1_bar": 44,
+    "beta1_grade": 88,
+    "harmonic_share_pct": 12.64,
+    "selfloop_harmonic_energy": 6.123798149934981e-17
+  }
+}

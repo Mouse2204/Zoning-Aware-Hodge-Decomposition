@@ -1,0 +1,17 @@
+{
+  "raw_rows_scanned": 80000,
+  "missing_data_true_count": 0,
+  "empty_rows": 297,
+  "single_fix_rows": 984,
+  "valid_ge2_fix_rows": 78719,
+  "matched_trips": 72953,
+  "trip_retention_of_scanned_pct": 91.19,
+  "trip_retention_of_valid_ge2_pct": 92.68,
+  "consec_steps": 2597847,
+  "timezone": "Europe/Lisbon",
+  "lisbon_start_iso": "2013-07-01T01:00:53+01:00",
+  "lisbon_end_iso": "2013-07-17T17:42:59+01:00",
+  "abs_flow_sum": 1189996.0,
+  "hourly_l2_min": 1051736.0,
+  "hourly_l2_max": 10202221.0
+}

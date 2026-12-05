@@ -1,0 +1,11 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+networkx>=3.2
+shapely>=2.0
+pyproj>=3.6
+osmnx>=1.9
+h3>=4.0
+matplotlib>=3.8
+seaborn>=0.13
+

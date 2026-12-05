@@ -17,18 +17,29 @@ def hodge(d1, d2, f):
         curl in im(d2)
         harm in ker(d1) cap ker(d2^T)
     """
-    d1_mat = np.asarray(d1.todense()) if sp.issparse(d1) else d1
-    d2_mat = np.asarray(d2.todense()) if sp.issparse(d2) else d2
-    
-    phi = np.linalg.lstsq(d1_mat.T, f, rcond=None)[0]
-    grad = d1_mat.T @ phi
-    
-    if d2_mat.shape[1] > 0:
-        psi = np.linalg.lstsq(d2_mat, f, rcond=None)[0]
-        curl = d2_mat @ psi
+    if sp.issparse(d1) and d1.shape[1] > 600:
+        d1_csr = d1.tocsr()
+        phi = spl.lsqr(d1_csr.T, f, atol=1e-13, btol=1e-13, iter_lim=20000)[0]
+        grad = d1_csr.T @ phi
+        if d2.shape[1] > 0:
+            d2_csc = d2.tocsc() if sp.issparse(d2) else sp.csc_matrix(d2)
+            psi = spl.lsqr(d2_csc, f, atol=1e-13, btol=1e-13, iter_lim=20000)[0]
+            curl = d2_csc @ psi
+        else:
+            curl = np.zeros_like(f)
     else:
-        curl = np.zeros_like(f)
-    
+        d1_mat = np.asarray(d1.todense()) if sp.issparse(d1) else d1
+        d2_mat = np.asarray(d2.todense()) if sp.issparse(d2) else d2
+
+        phi = np.linalg.lstsq(d1_mat.T, f, rcond=None)[0]
+        grad = d1_mat.T @ phi
+
+        if d2_mat.shape[1] > 0:
+            psi = np.linalg.lstsq(d2_mat, f, rcond=None)[0]
+            curl = d2_mat @ psi
+        else:
+            curl = np.zeros_like(f)
+
     harm = f - grad - curl
     return grad, curl, harm, phi
 

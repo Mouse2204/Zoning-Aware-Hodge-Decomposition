@@ -1,0 +1,146 @@
+{
+  "manuscript_journal": "Computers, Environment and Urban Systems",
+  "software_versions": {
+    "python": "3.13.2",
+    "osmnx": "2.1.1",
+    "networkx": "3.4.2",
+    "shapely": "2.1.2",
+    "geos": "3.13.1",
+    "pyproj": "3.8.0",
+    "scipy": "1.16.2",
+    "numpy": "2.2.4",
+    "pandas": "2.2.3",
+    "h3": "4.5.0",
+    "matplotlib": "3.10.7",
+    "seaborn": "0.13.2",
+    "cpp_compiler": "g++ -O2 -std=c++17"
+  },
+  "dependency_files": {
+    "requirements.txt": "Minimum tested library bounds",
+    "requirements-pins.txt": "10 direct top-level exact version pins",
+    "requirements-lock.txt": "28-package complete transitive dependency closure verified in Python 3.13.2"
+  },
+  "raw_uci_dataset": {
+    "doi": "10.24432/C55W25",
+    "expected_path": "data/raw/train.csv",
+    "size_bytes": 1942848724,
+    "sha256": "2891d03ea99ce0fc203daedd434848a1a8baa7a8fb6da10f8d7ff26559efff6d",
+    "included_in_zip": false,
+    "packaged_derived_arrays": [
+      "data/processed/porto_flow.npy",
+      "data/processed/porto_real_temporal_flows.npy",
+      "data/processed/porto_flow_mixed_grade_clean.npy",
+      "data/processed/porto_flow_selfloop_resnapped.npy"
+    ],
+    "note": "Omitted for size; bundled data/processed/*.npy arrays and results/porto_gps_diagnostics.json allow all unit tests, benchmarks, Table 9 corridor/mixed-grade checks, and K_loop self-loop sensitivity scripts to run without raw CSV."
+  },
+  "osm_retrieval_dates": {
+    "porto_graph_graphml": "2026-10-09 19:56:13",
+    "melbourne_expanded_graph_graphml": "2026-10-11 15:15:11",
+    "barrier_geojson_layers": "2026-12-03",
+    "note": "Road networks (2026-10-09, 2026-10-11) and polygon barriers (2026-12-03) were retrieved at distinct OSM snapshots and are both bundled in data/processed/."
+  },
+  "study_extents_wgs84": {
+    "porto_bbox": [
+      -8.65,
+      41.13,
+      -8.58,
+      41.17
+    ],
+    "melbourne_bbox": [
+      144.925,
+      -37.84,
+      144.995,
+      -37.79
+    ]
+  },
+  "coordinate_reference_systems": {
+    "porto_metric": "EPSG:3763",
+    "melbourne_metric": "EPSG:7855",
+    "melbourne_grade_links": "154 unique (144 bridges, 14 tunnels, 4 dual-tagged)",
+    "porto_timezone": "Europe/Lisbon",
+    "porto_missing_data_true_count": {
+      "first_22034_rows": 0,
+      "first_80000_rows": 0
+    },
+    "porto_cohort_retention_and_snapping": {
+      "matched_of_scanned_22034_pct": 90.77,
+      "matched_of_valid_ge2_21654_pct": 92.36,
+      "matched_20k_in_bbox_snap_pct": {
+        "100m": 97.89,
+        "200m": 99.41,
+        "500m": 99.88,
+        "in_bbox_fixes": 661852
+      },
+      "scanned_22034_in_bbox_snap_pct": {
+        "100m": 97.88,
+        "200m": 99.4,
+        "500m": 99.87,
+        "in_bbox_fixes": 661923
+      }
+    },
+    "gps_flow_sign_rule": "sgn_0((p_{i+1}-p_i).v_e) in {-1, 0, +1} (7,880 or 1.08% zero-dot steps, all 7,880 exact zero-length dwells, 0 nonzero orthogonal)",
+    "gps_mixed_grade_midpoint_audit": "2.04% (14,882 originating steps) with mixed-elevation top-2 near-tie (d2-d1 <= 15m or d2/d1 <= 1.25); excluding preserves cos(h)=0.9967 and cos(h_grade)=0.9907",
+    "uber_h3_rule": "H3-derived connectivity-adjusted baseline: h3-py 4.5.0 latlng_to_cell on vertex WGS84 coordinates split into connected subgraphs G[V_i]",
+    "porto_diurnal_partition": "50-zone Graph-Voronoi (seed=101)",
+    "porto_diurnal_profile": "24 hour-of-day bins aggregated from 2013-07-01 01:00 to 2013-07-17 17:42 (17 full days in 01:00-16:00, 16 full days + 42 min in 17:00, 16 days in 00:00 and 18:00-23:00)"
+  },
+  "polygonization_selfloop_and_barrier_parameters": {
+    "undirected_conversion": "osmnx.convert.to_undirected(G)",
+    "osm_selfloop_audit": {
+      "porto": {
+        "directed": 10,
+        "undirected_ways": 8,
+        "reverse_duplicates": 2,
+        "all_deg1_ground_disks": true,
+        "area_m2_range": [
+          162.6,
+          959.1
+        ]
+      },
+      "melbourne": {
+        "directed": 7,
+        "undirected_ways": 6,
+        "reverse_duplicates": 1,
+        "all_deg1_ground_disks": true,
+        "area_m2_range": [
+          95.9,
+          5953.3
+        ]
+      }
+    },
+    "coord_rounding_deg": 1e-07,
+    "polygonize_input": "ground-level planar-noded centerlines only (grade-separated bridges/tunnels excluded from noding)",
+    "exact_wkb_polygonize_verified": true,
+    "d2_full_polyline_incidence_verified": true,
+    "exclude_annular_polygons": true,
+    "default_min_area_m2": 10000.0,
+    "default_min_overlap": 0.3,
+    "sensitivity_thresholds": [
+      [
+        0.5,
+        0.2
+      ],
+      [
+        1.0,
+        0.3
+      ],
+      [
+        2.0,
+        0.4
+      ]
+    ]
+  },
+  "random_seeds": {
+    "synthetic_main_benchmark": 20261009,
+    "synthetic_main_note": "Single np.random.default_rng(20261009) shared sequentially across the 3 synthetic flows and 600 zonings in code/run_main.py",
+    "synthetic_fig3_schematic": 11,
+    "stokes_fenwick_cpp_mt19937_64": 12345,
+    "stokes_fenwick_protocol": "200,000 random edge updates then 300 sampled rectangle cross-checks per configuration",
+    "city_voronoi_sequential": 2026,
+    "porto_diurnal_voronoi": 101,
+    "melbourne_routed_trips": 2026,
+    "porto_azp_topazp": "1000 + m + trial (trial=0..4)",
+    "melbourne_azp_topazp": "2000 + m + trial (trial=0..4)"
+  }
+}

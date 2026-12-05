@@ -1,0 +1,238 @@
+{
+  "porto": {
+    "target_epsg": "EPSG:3763",
+    "F_cand": 1042,
+    "F_kept": 1017,
+    "F_excluded": 21,
+    "F_annular_excluded": 4,
+    "excluded_by_class": {
+      "water": 0,
+      "park": 16,
+      "rail_cemetery": 5
+    },
+    "min_area_m2": 10000.0,
+    "min_overlap": 0.3,
+    "barrier_features_loaded": 2251,
+    "V": 2738,
+    "E": 3858,
+    "E_ground": 3750,
+    "E_grade": 108,
+    "E_bridge": 62,
+    "E_tunnel": 47,
+    "c_ground": 30,
+    "c_all": 1,
+    "b1_ground_raw": 0,
+    "planar_noded_verified": true,
+    "exact_wkb_polygonize_match": true,
+    "duplicate_ground_subsegments": 0,
+    "unmapped_face_segments": 0,
+    "partial_edge_traversals": 0,
+    "d2_full_geometry_verified": true,
+    "same_dir_parallel_lost": 0,
+    "grade_ground_merged": 0,
+    "excess_parallel_edges": 31,
+    "beta1_bar": 25,
+    "beta1_grade": 79,
+    "beta1": 104,
+    "selfloop_audit": {
+      "directed_records": 10,
+      "undirected_ways": 8,
+      "reverse_duplicates_merged": 2,
+      "independent_cycles": 0,
+      "bounded_turnaround_disks": 8,
+      "all_ground_deg1_subthreshold": true,
+      "min_enclosed_area_m2": 162.63,
+      "max_enclosed_area_m2": 959.14,
+      "ways": [
+        {
+          "node": 475338021,
+          "osmid": "39651761",
+          "name": "Rua do Escritor Nuno de Bragan\u00e7a",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 413.91,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 1146570088,
+          "osmid": "99116300",
+          "name": "Alameda dos Jardins da Arr\u00e1bida",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 307.89,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 1541417332,
+          "osmid": "140758918",
+          "name": "Rua de Raul Caldevilla",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 523.27,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 1664454460,
+          "osmid": "[153804356, 1370693151]",
+          "name": "Rua Orfe\u00e3o do Porto",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 719.69,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 2303963043,
+          "osmid": "891526010",
+          "name": "Rua das Estrelas",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 678.9,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 6340099258,
+          "osmid": "351255911",
+          "name": "Rua Nascente da Quinta do Almor",
+          "highway": "living_street",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 959.14,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 9038733744,
+          "osmid": "41598352",
+          "name": "Largo do Engenheiro Ant\u00f3nio de Almeida",
+          "highway": "living_street",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 162.63,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 12334299273,
+          "osmid": "[1338976281, 452158602, 1338976282]",
+          "name": "Rua de Fernando Pessoa / Rua de Eug\u00e9nio de Castro",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 721.93,
+          "category": "bounded_turnaround_disk"
+        }
+      ]
+    }
+  },
+  "melbourne": {
+    "target_epsg": "EPSG:7855",
+    "F_cand": 3008,
+    "F_kept": 2964,
+    "F_excluded": 44,
+    "F_annular_excluded": 0,
+    "excluded_by_class": {
+      "water": 2,
+      "park": 39,
+      "rail_cemetery": 3
+    },
+    "min_area_m2": 10000.0,
+    "min_overlap": 0.3,
+    "barrier_features_loaded": 1176,
+    "V": 5444,
+    "E": 8539,
+    "E_ground": 8385,
+    "E_grade": 154,
+    "E_bridge": 144,
+    "E_tunnel": 14,
+    "c_ground": 67,
+    "c_all": 1,
+    "b1_ground_raw": 0,
+    "planar_noded_verified": true,
+    "exact_wkb_polygonize_match": true,
+    "duplicate_ground_subsegments": 0,
+    "unmapped_face_segments": 0,
+    "partial_edge_traversals": 0,
+    "d2_full_geometry_verified": true,
+    "same_dir_parallel_lost": 0,
+    "grade_ground_merged": 0,
+    "excess_parallel_edges": 47,
+    "beta1_bar": 44,
+    "beta1_grade": 88,
+    "beta1": 132,
+    "selfloop_audit": {
+      "directed_records": 7,
+      "undirected_ways": 6,
+      "reverse_duplicates_merged": 1,
+      "independent_cycles": 0,
+      "bounded_turnaround_disks": 6,
+      "all_ground_deg1_subthreshold": true,
+      "min_enclosed_area_m2": 95.94,
+      "max_enclosed_area_m2": 5953.25,
+      "ways": [
+        {
+          "node": 159463491,
+          "osmid": "[1484226777, 15869335]",
+          "name": "Aquatic Drive",
+          "highway": "unclassified",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 5953.25,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 247417082,
+          "osmid": "[1012622857, 22977507, 654245207]",
+          "name": "Russell Street",
+          "highway": "unclassified",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 542.86,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 303200465,
+          "osmid": "27612347",
+          "name": "Beacon Vista",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 95.94,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 452381000,
+          "osmid": "[653905909, 38315430]",
+          "name": "Convention Centre Place",
+          "highway": "unclassified",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 981.59,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 2102341892,
+          "osmid": "[27786260, 1484226807]",
+          "name": "Tom Hills Court",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 218.23,
+          "category": "bounded_turnaround_disk"
+        },
+        {
+          "node": 9372886885,
+          "osmid": "[27165240, 769619759]",
+          "name": "Balston Street / Bale Circuit",
+          "highway": "residential",
+          "grade_separated": false,
+          "nonloop_degree": 1,
+          "enclosed_area_m2": 2591.11,
+          "category": "bounded_turnaround_disk"
+        }
+      ]
+    }
+  }
+}

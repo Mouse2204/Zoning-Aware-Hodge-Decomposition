@@ -1,0 +1,16 @@
+{
+  "V": 2738,
+  "E": 3858,
+  "E_ground": 3750,
+  "E_grade": 108,
+  "F": 1017,
+  "beta_1": 104,
+  "beta1_bar": 25,
+  "beta1_grade": 79,
+  "active_edges": 3394,
+  "coverage_pct": 88.0,
+  "total_energy": 147966263.0,
+  "gradient_share_pct": 33.5,
+  "curl_share_pct": 55.5,
+  "harmonic_share_pct": 11.05
+}

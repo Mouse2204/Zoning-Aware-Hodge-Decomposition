@@ -117,12 +117,17 @@ def plot_porto_bounds(results_df):
     ax[0].plot(h3_res["m"], h3_ratio, "s--", color="#e08e0b", lw=1.5, ms=6, label="Uber H3 Hexagons (res 7, 8, 9)")
     
     for _, r in h3_res.iterrows():
-        ax[0].annotate(r["type"], (r["m"], r["EZ"] / r["Ecross"]), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=7.5)
+        tname = r["type"]
+        if tname == "H3-res9":
+            ax[0].annotate(tname, (r["m"], r["EZ"] / r["Ecross"]), textcoords="offset points", xytext=(-4, 8), ha="right", fontsize=7.5)
+        else:
+            ax[0].annotate(tname, (r["m"], r["EZ"] / r["Ecross"]), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=7.5)
         
     ax[0].axhline(1.0, color="#6b6b6b", ls="--", lw=0.8, label="Theoretical Upper Bound ($E_Z \\leq E_\\times$)")
     ax[0].set_xlabel("Number of Zones ($m$)", fontsize=9)
     ax[0].set_ylabel("Coarse Gradient Energy Ratio ($E_Z / E_\\times$)", fontsize=9)
     ax[0].set_title("(a) Scale Effect: Gradient Energy Retention", fontsize=9.5, fontweight="bold")
+    ax[0].set_xlim(7, 650)
     ax[0].set_ylim(0, 1.05)
     ax[0].set_xscale("log")
     ax[0].legend(frameon=False, fontsize=8)

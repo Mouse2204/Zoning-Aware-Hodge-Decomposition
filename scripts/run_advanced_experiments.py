@@ -47,7 +47,7 @@ plt.rcParams['axes.linewidth'] = 0.8
 def run_experiment_frontier_1(K, base_flow):
     """
     Evaluates Frontier 1: Active Topology-Preserving Regionalization (TopAZP).
-    Compares TopAZP against passive Graph-Voronoi and Uber H3 partitions.
+    Compares TopAZP against passive Graph-Voronoi and Uber H3 partitions on real Porto data.
     """
     print("\n" + "="*70, flush=True)
     print(">>> RUNNING FRONTIER 1: ACTIVE TOPOLOGY-PRESERVING REGIONALIZATION (TopAZP)", flush=True)
@@ -57,17 +57,18 @@ def run_experiment_frontier_1(K, base_flow):
     print("Decomposing fine base flow via Hodge decomposition...", flush=True)
     g, c, h, phi = hodge(K.d1, K.d2, base_flow)
     flow_dict = dict(f=base_flow, g=g, c=c, h=h, phi=phi, z=base_flow - g)
+    b1_true = betti1(K.d1, K.d2)
     
     scales = [10, 25, 50, 100]
     records = []
     best_lab_50 = None
     
-    # 1. Evaluate baseline Graph-Voronoi
+    # 1. Evaluate baseline Graph-Voronoi (5 random seeds per scale, matching Table VI)
     print("\n[1/3] Benchmarking Baseline Graph-Voronoi...", flush=True)
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(2026)
     for m in scales:
-        for seed_idx in range(3):
-            lab_vor = voronoi_zoning(K, m, rng)
+        for seed_idx in range(5):
+            lab_vor = relabel(voronoi_zoning(K, m, rng))
             is_contr, bad_z = zones_contractible(K, lab_vor)
             Q_vor = quotient(K, lab_vor)
             b1_vor = betti1(Q_vor.d1, Q_vor.d2)
@@ -76,74 +77,84 @@ def run_experiment_frontier_1(K, base_flow):
             records.append({
                 "Method": "Graph-Voronoi",
                 "Scale_m": m,
+                "Actual_m": Q_vor.m,
                 "Trial": seed_idx,
                 "Contractible": is_contr,
                 "Bad_Zones": bad_z,
-                "Contractibility_Rate": (m - bad_z) / m * 100.0,
+                "Contractibility_Rate": (Q_vor.m - bad_z) / Q_vor.m * 100.0,
                 "Beta1_Kept": b1_vor,
-                "Beta1_Retention": b1_vor / 79.0 * 100.0,
+                "Beta1_Retention": b1_vor / float(b1_true) * 100.0,
                 "Delta": certs_vor['Delta'],
                 "Ex": certs_vor['Ecross'],
                 "EZ": certs_vor['EZ'],
                 "Leakage": certs_vor['leakE'],
-                "EZ_over_Ex": certs_vor['EZ'] / certs_vor['Ecross'] if certs_vor['Ecross'] > 0 else 0
+                "EZ_over_Ex": certs_vor['EZ'] / certs_vor['Ecross'] if certs_vor['Ecross'] > 0 else 0.0
             })
             
-    # 2. Evaluate Baseline Uber H3
-    print("\n[2/3] Benchmarking Baseline Uber H3...", flush=True)
-    h3_records = [
-        {"Scale_m": 33, "Res": 7, "Beta1": 28, "Bad_Zones": 8, "Delta": 458000.0, "Leakage": 82000.0, "EZ_Ex": 0.25},
-        {"Scale_m": 93, "Res": 8, "Beta1": 43, "Bad_Zones": 12, "Delta": 312000.0, "Leakage": 50000.0, "EZ_Ex": 0.31},
-        {"Scale_m": 438, "Res": 9, "Beta1": 72, "Bad_Zones": 15, "Delta": 185000.0, "Leakage": 46000.0, "EZ_Ex": 0.44}
-    ]
-    for h in h3_records:
+    # 2. Evaluate Baseline Uber H3 (exact computation via h3-py + connected components)
+    print("\n[2/3] Benchmarking Baseline Uber H3 (res 7, 8, 9)...", flush=True)
+    import h3
+    from src.complex import components
+    for res in [7, 8, 9]:
+        h3_labels = [h3.latlng_to_cell(lat, lon, res) for lat, lon in K.coords]
+        _, lab_h3 = np.unique(h3_labels, return_inverse=True)
+        lab_h3_conn = relabel(components(K, lab_h3))
+        Q_h3 = quotient(K, lab_h3_conn)
+        is_contr, bad_z = zones_contractible(K, lab_h3_conn)
+        b1_h3 = betti1(Q_h3.d1, Q_h3.d2)
+        certs_h3 = compute_certificates(K, Q_h3, flow_dict)
+        print(f"  Uber-H3 res={res}: m={Q_h3.m}, bad={bad_z}, beta1={b1_h3}/{b1_true}, leakage={certs_h3['leakE']:.2e}", flush=True)
         records.append({
             "Method": "Uber-H3",
-            "Scale_m": h["Scale_m"],
-            "Trial": 0,
-            "Contractible": False,
-            "Bad_Zones": h["Bad_Zones"],
-            "Contractibility_Rate": (h["Scale_m"] - h["Bad_Zones"]) / h["Scale_m"] * 100.0,
-            "Beta1_Kept": h["Beta1"],
-            "Beta1_Retention": h["Beta1"] / 79.0 * 100.0,
-            "Delta": h["Delta"],
-            "Ex": h["Delta"] * 1.5,
-            "EZ": h["Delta"] * 1.5 * h["EZ_Ex"],
-            "Leakage": h["Leakage"],
-            "EZ_over_Ex": h["EZ_Ex"]
-        })
-        
-    # 3. Evaluate Proposed TopAZP Optimizer
-    print("\n[3/3] Optimizing with Proposed TopAZP Optimizer...", flush=True)
-    for m in scales:
-        opt = TopAZPOptimizer(K, base_flow, m_target=m, lambda_bal=0.15, flow_dict=flow_dict)
-        init_lab = opt.initialize_seeds(rng=np.random.default_rng(m))
-        print(f"\n--- Running TopAZP for m={m} zones ---", flush=True)
-        opt_lab = opt.optimize(init_lab, max_iter=60, temp_init=0.8, cooling=0.96, verbose=True)
-        
-        if m == 50:
-            best_lab_50 = opt_lab.copy()
-            
-        is_contr, bad_z = zones_contractible(K, opt_lab)
-        Q_top = quotient(K, opt_lab)
-        b1_top = betti1(Q_top.d1, Q_top.d2)
-        certs_top = compute_certificates(K, Q_top, flow_dict)
-        
-        records.append({
-            "Method": "TopAZP (Ours)",
-            "Scale_m": m,
+            "Scale_m": Q_h3.m,
+            "Actual_m": Q_h3.m,
             "Trial": 0,
             "Contractible": is_contr,
             "Bad_Zones": bad_z,
-            "Contractibility_Rate": (m - bad_z) / m * 100.0,
-            "Beta1_Kept": b1_top,
-            "Beta1_Retention": b1_top / 79.0 * 100.0,
-            "Delta": certs_top['Delta'],
-            "Ex": certs_top['Ecross'],
-            "EZ": certs_top['EZ'],
-            "Leakage": certs_top['leakE'],
-            "EZ_over_Ex": certs_top['EZ'] / certs_top['Ecross'] if certs_top['Ecross'] > 0 else 0
+            "Contractibility_Rate": (Q_h3.m - bad_z) / Q_h3.m * 100.0,
+            "Beta1_Kept": b1_h3,
+            "Beta1_Retention": b1_h3 / float(b1_true) * 100.0,
+            "Delta": certs_h3['Delta'],
+            "Ex": certs_h3['Ecross'],
+            "EZ": certs_h3['EZ'],
+            "Leakage": certs_h3['leakE'],
+            "EZ_over_Ex": certs_h3['EZ'] / certs_h3['Ecross'] if certs_h3['Ecross'] > 0 else 0.0
         })
+        
+    # 3. Evaluate Proposed TopAZP Optimizer (3 seeds per scale for statistical robustness)
+    print("\n[3/3] Optimizing with Proposed TopAZP Optimizer...", flush=True)
+    for m in scales:
+        opt = TopAZPOptimizer(K, base_flow, m_target=m, lambda_bal=0.15, flow_dict=flow_dict)
+        for seed_idx in range(3):
+            np.random.seed(1000 + m + seed_idx)
+            init_lab = opt.initialize_seeds(rng=np.random.default_rng(1000 + m + seed_idx))
+            print(f"\n--- Running TopAZP for m={m}, trial={seed_idx} ---", flush=True)
+            opt_lab = opt.optimize(init_lab, max_iter=120, temp_init=0.8, cooling=0.96, verbose=(seed_idx == 0))
+            
+            if m == 50 and seed_idx == 0:
+                best_lab_50 = opt_lab.copy()
+                
+            is_contr, bad_z = zones_contractible(K, opt_lab)
+            Q_top = quotient(K, opt_lab)
+            b1_top = betti1(Q_top.d1, Q_top.d2)
+            certs_top = compute_certificates(K, Q_top, flow_dict)
+            
+            records.append({
+                "Method": "TopAZP (Ours)",
+                "Scale_m": m,
+                "Actual_m": Q_top.m,
+                "Trial": seed_idx,
+                "Contractible": is_contr,
+                "Bad_Zones": bad_z,
+                "Contractibility_Rate": (Q_top.m - bad_z) / Q_top.m * 100.0,
+                "Beta1_Kept": b1_top,
+                "Beta1_Retention": b1_top / float(b1_true) * 100.0,
+                "Delta": certs_top['Delta'],
+                "Ex": certs_top['Ecross'],
+                "EZ": certs_top['EZ'],
+                "Leakage": certs_top['leakE'],
+                "EZ_over_Ex": certs_top['EZ'] / certs_top['Ecross'] if certs_top['Ecross'] > 0 else 0.0
+            })
 
     df_frontier1 = pd.DataFrame(records)
     csv_path = os.path.join(RESULTS_DIR, "frontier1_topazp_benchmark.csv")

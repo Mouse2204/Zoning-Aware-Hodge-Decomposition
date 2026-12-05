@@ -23,6 +23,7 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT_DIR)
 
 from src.complex import Complex
+from src.barriers import build_osm_cw_complex
 
 PROCESSED_DIR = os.path.join(ROOT_DIR, "data/processed")
 FIGS_DIR = os.path.join(ROOT_DIR, "figs")
@@ -48,88 +49,30 @@ def download_or_load_melbourne_expanded():
     return G
 
 
-def build_expanded_complex(G):
+def build_expanded_complex(G=None, min_area_m2=10000.0, min_overlap=0.30):
     """
-    Constructs a 2D planar cell complex from the expanded road network.
+    Constructs the 2D regular CW complex for expanded Melbourne using EPSG:7855 metric
+    projection, ground-level polygonization, annular/OSM barrier exclusion, and
+    grade-separated 1-cell attachment.
     """
-    node_list = list(G.nodes)
-    node_idx = {n: i for i, n in enumerate(node_list)}
-    coords = np.array([(G.nodes[n]['y'], G.nodes[n]['x']) for n in node_list])  # lat, lon
-    V = len(node_list)
-    
-    edge_dict = {}
-    edges = []
-    lines = []
-    edge_lookup = {}
-    
-    for u, v, k, d in G.edges(keys=True, data=True):
-        if u == v:
-            continue
-        e_sorted = tuple(sorted((u, v)))
-        if e_sorted not in edge_dict:
-            e_idx = len(edges)
-            edge_dict[e_sorted] = e_idx
-            edges.append((node_idx[u], node_idx[v]))
-            p1 = (round(G.nodes[u]['x'], 7), round(G.nodes[u]['y'], 7))  # lon, lat
-            p2 = (round(G.nodes[v]['x'], 7), round(G.nodes[v]['y'], 7))
-            lines.append(LineString([p1, p2]))
-            edge_lookup[(p1, p2)] = (e_idx, 1)
-            edge_lookup[(p2, p1)] = (e_idx, -1)
-            
-    E = len(edges)
-    ev = np.array(edges)
-    print(f"Planar graph: |V|={V}, |E|={E}", flush=True)
-    
-    # Boundary d1: V x E
-    d1 = sp.coo_matrix(
-        (np.r_[np.ones(E), -np.ones(E)], (np.r_[ev[:, 1], ev[:, 0]], np.r_[np.arange(E), np.arange(E)])),
-        shape=(V, E)
-    ).tocsr()
-    
-    # Polygonize to find bounded 2-cells (faces)
-    print("Polygonizing planar faces...", flush=True)
-    t0 = time.time()
-    polys = list(polygonize(lines))
-    F = len(polys)
-    print(f"Found {F} planar faces in {time.time()-t0:.2f}s", flush=True)
-    
-    # Assemble d2: E x F
-    frows, fcols, fvals = [], [], []
-    for fi, poly in enumerate(polys):
-        ext = list(poly.exterior.coords)
-        for i in range(len(ext) - 1):
-            pt1 = (round(ext[i][0], 7), round(ext[i][1], 7))
-            pt2 = (round(ext[i + 1][0], 7), round(ext[i + 1][1], 7))
-            if (pt1, pt2) in edge_lookup:
-                ed_idx, sign = edge_lookup[(pt1, pt2)]
-                frows.append(ed_idx)
-                fcols.append(fi)
-                fvals.append(sign)
-
-    d2 = sp.coo_matrix((fvals, (frows, fcols)), shape=(E, F)).tocsr()
-    prod_err = abs(d1 @ d2).max() if F > 0 else 0
-    print(f"Boundary operator check d1 @ d2: max err = {prod_err}", flush=True)
-    assert prod_err == 0, f"d1 @ d2 != 0, error = {prod_err}"
-    
-    # Compute topological components and Euler Betti number
-    G_undir = nx.Graph()
-    for u, v in edges:
-        G_undir.add_edge(u, v)
-    c = nx.number_connected_components(G_undir)
-    b1 = E - V - F + c
-    print(f"Topological properties: components c = {c}, Betti number beta_1 = {b1} topological holes!", flush=True)
-    
-    K = Complex()
-    K.V, K.E, K.F = V, E, F
-    K.coords = coords
-    K.edges = ev
-    K.d1 = d1
-    K.d2 = d2
-    K.node_list = node_list
-    K.G = G
-    K.edge_dict = edge_dict
-    K.node_idx = node_idx
-    K.b1 = b1
+    gpath = os.path.join(PROCESSED_DIR, "melbourne_expanded_graph.graphml")
+    bpath = os.path.join(PROCESSED_DIR, "melbourne_barriers.geojson")
+    print("Building expanded Melbourne 2D CW complex (EPSG:7855)...", flush=True)
+    K = build_osm_cw_complex(
+        gpath,
+        bpath,
+        target_epsg="EPSG:7855",
+        min_area_m2=min_area_m2,
+        min_overlap=min_overlap,
+        G=G,
+    )
+    bs = K.barrier_summary
+    print(
+        f"Melbourne complex: |V|={K.V}, |E|={K.E} (ground={K.E_ground}, grade={K.E_grade}), "
+        f"F_cand={K.F_cand} -> kept={K.F} (excluded={bs['F_excluded']} barriers, {bs['F_annular_excluded']} annular) | "
+        f"beta_1={K.b1} (bar={K.b1_bar} + grade={K.b1_grade})",
+        flush=True,
+    )
     return K
 
 
@@ -182,12 +125,8 @@ def simulate_realistic_expanded_flow(K, n_trips=20000, seed=2026):
     def add_path_to_flow(path, weight=1.0):
         for i in range(len(path) - 1):
             u, v = path[i], path[i + 1]
-            e_pair = tuple(sorted((u, v)))
-            if e_pair in K.edge_dict:
-                e_idx = K.edge_dict[e_pair]
-                u_idx, v_idx = K.node_idx[u], K.node_idx[v]
-                orig_u, orig_v = K.edges[e_idx]
-                sign = 1.0 if (orig_u == u_idx and orig_v == v_idx) else -1.0
+            if (u, v) in K.dir_edge_map:
+                e_idx, sign = K.dir_edge_map[(u, v)]
                 f[e_idx] += sign * weight
 
     # 1. Inter-district commuting & taxi OD trips (55% of trips) -> produces Gradient potential
@@ -378,10 +317,15 @@ def main():
     
     print("\n=== Step 2: Simulating Realistic Urban Flow (20,000 trips) ===", flush=True)
     flow_cache = os.path.join(PROCESSED_DIR, "melbourne_expanded_flow.npy")
+    f = None
     if os.path.exists(flow_cache):
-        print(f"Loading cached flow from {flow_cache}...", flush=True)
-        f = np.load(flow_cache)
-    else:
+        f_cand = np.load(flow_cache)
+        if len(f_cand) == K.E:
+            print(f"Loading cached flow from {flow_cache}...", flush=True)
+            f = f_cand
+        else:
+            print(f"Cached flow length {len(f_cand)} != K.E={K.E}; regenerating...", flush=True)
+    if f is None:
         f = simulate_realistic_expanded_flow(K, n_trips=20000)
         np.save(flow_cache, f)
         print(f"Saved flow to {flow_cache}", flush=True)
@@ -417,8 +361,12 @@ def main():
         "city": "Melbourne (Expanded Core: CBD, UniMelb, Southbank, Botanic Gardens)",
         "V": int(K.V),
         "E": int(K.E),
+        "E_ground": int(K.E_ground),
+        "E_grade": int(K.E_grade),
         "F": int(K.F),
         "beta_1": int(K.b1),
+        "beta1_bar": int(K.b1_bar),
+        "beta1_grade": int(K.b1_grade),
         "trips": 20000,
         "coverage_pct": round(coverage, 2),
         "active_edges": int(np.count_nonzero(f)),
